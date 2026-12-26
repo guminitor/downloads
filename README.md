@@ -12,6 +12,14 @@ This repository only holds the release files. Source code lives elsewhere.
 
 ## Neue Version veröffentlichen (intern)
 
+**Weg A, automatisch:** Einen Ordner `releases/<tag>/` anlegen (per Pull Request, z. B. durch Claude) mit
+- den Dateien zum Herunterladen (z. B. `soundcube-firmware-6.3.0.zip`),
+- `notes.md` = „Was ist neu“, `title.txt` = Titel (optional), leere Datei `prerelease` = Beta (optional).
+
+Nach dem Merge in `main` legt GitHub Actions daraus das Release an. Ein bestehendes Release wird nicht verändert.
+
+**Weg B, von Hand:**
+
 Alles, was hier als **Release** veröffentlicht wird, erscheint automatisch auf guminitor.de/downloads (spätestens nach 10 Minuten).
 
 1. Oben rechts **Releases → Draft a new release**.

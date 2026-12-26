@@ -1,0 +1,40 @@
+# Turns every folder releases/<tag>/ on main into a GitHub Release.
+# notes.md = release text, title.txt = title (optional), prerelease (empty file, optional) = beta,
+# every other file in the folder is attached. Existing releases are left alone.
+name: Releases aus Ordnern
+
+on:
+  push:
+    branches: [main]
+    paths: ["releases/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Releases anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for dir in releases/*/; do
+            tag="$(basename "$dir")"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "$tag gibt es schon"; continue
+            fi
+            title="$tag"; [ -f "$dir/title.txt" ] && title="$(head -n1 "$dir/title.txt")"
+            notes="$dir/notes.md"; [ -f "$notes" ] || { notes=/dev/null; }
+            flags=(); [ -f "$dir/prerelease" ] && flags+=(--prerelease)
+            files=()
+            for f in "$dir"*; do
+              case "$(basename "$f")" in notes.md|title.txt|prerelease) ;; *) files+=("$f") ;; esac
+            done
+            echo "Lege $tag an mit ${#files[@]} Datei(en)"
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$title" --notes-file "$notes" "${flags[@]}" "${files[@]}"
+          done
