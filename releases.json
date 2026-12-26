@@ -1,0 +1,19 @@
+[
+  {
+    "assets": [
+      {
+        "browser_download_url": "https://github.com/guminitor/downloads/releases/download/soundcube-v6.3.0/soundcube-firmware-6.3.0.zip",
+        "digest": "sha256:7da2eb9f7820add3051e17ce10da276f79ddbc136d3656d93778584e508c56fa",
+        "id": 948426204,
+        "name": "soundcube-firmware-6.3.0.zip",
+        "size": 11910
+      }
+    ],
+    "body": "**Deutsch**\n\nNeu in dieser Version\n- Lautstärke mit der Taste: 3 Sekunden halten = nächste Stufe (laut, mittel, leise). Der Würfel merkt sie sich.\n- Nächster Sound: 1 Sekunde halten und loslassen.\n- Begrenzte Lautstärke gegen Übersteuern, auch bei schwachem Akku.\n- Keine Pieptöne mehr. Dateien, die er nicht lesen kann, überspringt er.\n- Sounds in Ordnern zählen mit. Ein Klick stoppt Sounds, die schon über 10 Sekunden laufen.\n\nAufspielen\n- Würfel einschalten und mit einem USB-Datenkabel an den PC stecken.\n- Laufwerk SOUNDCUBE öffnen (bei älteren Würfeln heißt es CIRCUITPY).\n- `code.py` und `README.txt` aus dem ZIP direkt auf das Laufwerk ziehen und ersetzen. Deine Sounds bleiben erhalten.\n- Warten, bis das Kopieren fertig ist, auswerfen, Kabel abziehen, aus- und wieder einschalten.\n- Erscheint kein Laufwerk mehr: siehe `INSTALL.txt` im ZIP.\n\n**English**\n\nWhat is new\n- Volume by key: hold for 3 seconds = next level (loud, medium, quiet). The cube remembers it.\n- Next sound: hold for 1 second and let go.\n- Limited output level to prevent clipping, also on a low battery.\n- No more beeps. Files the cube cannot read are skipped.\n- Sounds in folders are found too. A click stops a sound that has been playing for more than 10 seconds.\n\nInstall\n- Switch the cube on and connect it with a USB data cable.\n- Open the drive SOUNDCUBE (CIRCUITPY on older cubes).\n- Drag `code.py` and `README.txt` from the ZIP onto the drive and replace the old files. Your sounds stay.\n- Wait until copying is done, eject, unplug, switch off and on again.\n- No drive shows up any more: see `INSTALL.txt` in the ZIP.\n",
+    "draft": false,
+    "name": "SoundCube 6.3.0",
+    "prerelease": false,
+    "published_at": "2026-12-26T20:16:42Z",
+    "tag_name": "soundcube-v6.3.0"
+  }
+]
