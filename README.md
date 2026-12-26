@@ -18,6 +18,8 @@ This repository only holds the release files. Source code lives elsewhere.
 
 Nach dem Merge in `main` legt GitHub Actions daraus das Release an. Ein bestehendes Release wird nicht verändert.
 
+Die Datei `releases.json` schreibt der Workflow selbst (auch nach Releases, die von Hand angelegt werden). Die Website liest sie, bitte nicht von Hand ändern.
+
 **Weg B, von Hand:**
 
 Alles, was hier als **Release** veröffentlicht wird, erscheint automatisch auf guminitor.de/downloads (spätestens nach 10 Minuten).
