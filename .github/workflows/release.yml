@@ -1,22 +1,32 @@
 # Turns every folder releases/<tag>/ on main into a GitHub Release.
 # notes.md = release text, title.txt = title (optional), prerelease (empty file, optional) = beta,
 # every other file in the folder is attached. Existing releases are left alone.
+# Afterwards it writes releases.json (list of all releases) to main. guminitor.de/downloads reads that file,
+# because the GitHub API often refuses requests from Cloudflare Workers (shared IPs, 60 requests/hour).
 name: Releases aus Ordnern
 
 on:
   push:
     branches: [main]
-    paths: ["releases/**"]
+    paths: ["releases/**", ".github/workflows/release.yml"]
+  release:
+    types: [published, edited, deleted, prereleased, released, unpublished]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Releases anlegen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,3 +48,18 @@ jobs:
             echo "Lege $tag an mit ${#files[@]} Datei(en)"
             gh release create "$tag" --target "$GITHUB_SHA" --title "$title" --notes-file "$notes" "${flags[@]}" "${files[@]}"
           done
+      - name: releases.json schreiben
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '[.[] | select(.draft | not) | {tag_name, name, draft, prerelease, published_at, body, assets: [.assets[] | {id, name, size, digest, browser_download_url}]}]' > releases.json.new
+          jq . releases.json.new > releases.json && rm releases.json.new
+          if git diff --quiet -- releases.json && git ls-files --error-unmatch releases.json >/dev/null 2>&1; then
+            echo "releases.json unverändert"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.json
+          git commit -m "releases.json aktualisiert"
+          git push origin HEAD:main
